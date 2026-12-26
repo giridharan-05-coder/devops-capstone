@@ -4,7 +4,7 @@ metadata:
   name: hello-app
   namespace: capstone
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: hello-app
@@ -34,3 +34,16 @@ spec:
             httpGet:
               path: /
               port: 5000
+          volumeMounts:
+            - name: hello-storage
+              mountPath: /data
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: hello-storage
+          persistentVolumeClaim:
+            claimName: hello-pvc
+        - name: config-volume
+          configMap:
+            name: app-config

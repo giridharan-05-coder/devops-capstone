@@ -1,0 +1,2 @@
+Hello from Kubernetes ConfigMap!
+This is our application configuration.
