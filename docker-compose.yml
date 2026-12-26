@@ -1,0 +1,34 @@
+services:
+  web1:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - hello-data:/data
+    environment:
+      - GREETING=${GREETING}
+    networks:
+      - hello-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000')"]
+
+
+  web2:
+    build: .
+    ports:
+      - "5003:5000"
+    volumes:
+      - hello-data:/data
+    environment:
+      - GREETING=${GREETING}
+    networks:
+      - hello-net
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  hello-data:
+
+networks:
+  hello-net:
