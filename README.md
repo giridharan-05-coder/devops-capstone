@@ -5,7 +5,7 @@ Register No: 231001044
 
 ## Q1. Jira
 
-I planned the work in Jira before starting.
+I set up the plan in Jira
 
 ### 1. Created the project, epic and six stories in the backlog.
 
@@ -27,7 +27,7 @@ I planned the work in Jira before starting.
 
 ## Q2. Docker basics
 
-I tried the basic container commands using nginx.
+I coded the basic container commands using nginx.
 
 ### 1. Checked the Docker version and started checking system info.
 
