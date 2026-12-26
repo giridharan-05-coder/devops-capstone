@@ -19,7 +19,7 @@ def hello():
         f.write(str(count))
 
     greeting = os.getenv("GREETING", "Hello from Jenkins")
-    return f"{greeting}!\n"
+    return f"{greeting}!"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
