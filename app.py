@@ -18,8 +18,8 @@ def hello():
     with open(DATA_FILE, "w") as f:
         f.write(str(count))
 
-    greeting = os.getenv("GREETING", "Hello from Docker v2")
-    return f"{greeting}! Visits: {count}\n"
+    greeting = os.getenv("GREETING", "Hello from Jenkins")
+    return f"{greeting}!\n"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
