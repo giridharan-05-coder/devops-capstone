@@ -1,0 +1,39 @@
+- name: Deploy Python App
+  hosts: local
+  connection: local
+
+  tasks:
+    - name: Create folder
+      file:
+        path: /home/kishore_d/hello-app
+        state: directory
+
+    - name: Copy files
+      copy:
+        src: "{{ item }}"
+        dest: "/home/kishore_d/hello-app/{{ item }}"
+      loop:
+        - app.py
+        - requirements.txt
+        - Dockerfile
+
+    - name: Build image
+      community.docker.docker_image:
+        name: hello-app
+        tag: v1
+        source: build
+        build:
+          path: /home/kishore_d/hello-app
+
+    - name: Run container
+      community.docker.docker_container:
+        name: hello-container
+        image: hello-app:v1
+        state: started
+        published_ports:
+          - "5002:5000"
+
+    - name: Check app
+      uri:
+        url: http://localhost:5002
+        status_code: 200
